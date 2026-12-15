@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #008f87;
+  --color-teal-deep: #075e59;
+  --color-orange: #ff8a34;
+  --color-teal-light: #eaf7f5;
+  --color-orange-light: #fff3e9;
+  --color-ink: #172b2a;
+  --color-muted: #5f6f6d;
+  --color-surface: #f7faf9;
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-surface font-sans text-ink antialiased;
+    line-height: 1.7;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-teal) 25%, white);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-pad {
+    @apply px-4 py-16 sm:px-6 md:py-20 lg:px-8 lg:py-24;
+  }
+
+  .container-site {
+    @apply mx-auto w-full max-w-6xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-pulse {
+    animation: none;
+  }
+}
+
+/* —— Moving Activities map markers —— */
+.mts-map-marker,
+.mts-area-label,
+.mts-truck-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.mts-marker-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.mts-marker-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--ring);
+  opacity: 0.35;
+  animation: mts-pulse 1.8s ease-out infinite;
+}
+
+.mts-marker-wrap.is-selected .mts-marker-pulse {
+  animation-duration: 1.2s;
+}
+
+.mts-marker-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 70%;
+  height: 70%;
+  border-radius: 9999px;
+  background: var(--core);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(7, 94, 89, 0.35);
+  border: 2px solid #fff;
+}
+
+.mts-area-chip {
+  display: inline-block;
+  transform: translate(-50%, -120%);
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: rgba(7, 94, 89, 0.9);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+.mts-truck {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+.mts-activity-popup .leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  padding: 4px 2px;
+  box-shadow: 0 10px 30px rgba(23, 43, 42, 0.18);
+}
+
+.mts-activity-popup .leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+.mts-activity-popup .leaflet-popup-tip {
+  background: #fff;
+}
+
+.leaflet-container {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: #eaf7f5;
+}
+
+/* Keep Leaflet panes/controls inside the map stacking context (under navbar) */
+.mts-map-shell {
+  isolation: isolate;
+  z-index: 0;
+}
+
+.mts-map-shell .leaflet-container {
+  z-index: 0;
+}
+
+.mts-map-shell .leaflet-pane,
+.mts-map-shell .leaflet-top,
+.mts-map-shell .leaflet-bottom,
+.mts-map-shell .leaflet-control {
+  z-index: auto;
+}
+
+.mts-map-shell .leaflet-map-pane {
+  z-index: 1;
+}
+
+.mts-map-shell .leaflet-tile-pane {
+  z-index: 2;
+}
+
+.mts-map-shell .leaflet-overlay-pane {
+  z-index: 3;
+}
+
+.mts-map-shell .leaflet-shadow-pane {
+  z-index: 4;
+}
+
+.mts-map-shell .leaflet-marker-pane {
+  z-index: 5;
+}
+
+.mts-map-shell .leaflet-tooltip-pane {
+  z-index: 6;
+}
+
+.mts-map-shell .leaflet-popup-pane {
+  z-index: 7;
+}
+
+.mts-map-shell .leaflet-control-container {
+  z-index: 8;
+}
+
+.mts-map-shell .leaflet-top,
+.mts-map-shell .leaflet-bottom {
+  z-index: 8;
+}
+
+@keyframes mts-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mts-marker-pulse {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+/* Quotation print is handled in a dedicated invoice window */
