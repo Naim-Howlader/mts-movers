@@ -2,6 +2,7 @@ import SEO from '../components/common/SEO'
 import CTASection from '../components/common/CTASection'
 import HeroSection from '../components/home/HeroSection'
 import TrustHighlights from '../components/home/TrustHighlights'
+import PromotionalVideoSection from '../components/home/PromotionalVideoSection'
 import ServicesPreview from '../components/home/ServicesPreview'
 import WhyChooseUs from '../components/home/WhyChooseUs'
 import MovingProcess from '../components/home/MovingProcess'
@@ -18,6 +19,7 @@ export default function Home() {
       />
       <HeroSection />
       <TrustHighlights />
+      <PromotionalVideoSection />
       <ServicesPreview />
       <WhyChooseUs />
       <MovingProcess />
